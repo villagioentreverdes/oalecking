@@ -227,7 +227,21 @@ h1 em::after{content:"";position:absolute;left:.02em;right:.1em;bottom:.02em;hei
 .case .meta{display:flex;width:100%;justify-content:space-between;gap:12px}
 .case .ttl{display:block;font-size:clamp(1.35rem,2.1vw,1.8rem);font-weight:600;letter-spacing:-.035em;line-height:1.12;max-width:26ch}
 .case p{color:var(--muted);font-size:.96rem}
-.minis-title{margin:clamp(48px,6vw,80px) 0 20px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.minis-title,.p-sub{margin:clamp(48px,6vw,80px) 0 20px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.brands + .p-sub{margin-top:0}
+/* parede de marcas */
+.brands{margin-bottom:clamp(56px,7vw,96px);padding:clamp(24px,3.4vw,44px);border:1px solid var(--line);border-radius:var(--r);background:radial-gradient(600px 260px at 100% 0%,rgba(140,249,5,.07),transparent 70%),linear-gradient(180deg,var(--surface),var(--bg-2))}
+.b-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:clamp(18px,2.4vw,28px)}
+.b-list{font-size:clamp(1.3rem,3.1vw,2.6rem);font-weight:600;letter-spacing:-.04em;line-height:1.3;text-wrap:pretty}
+.b-list li{display:inline-block;white-space:nowrap}
+@media (max-width:560px){.b-list{font-size:1.16rem;line-height:1.45}}
+.b-list li:not(:last-child)::after{content:"";display:inline-block;width:.15em;height:.15em;margin:0 .42em 0 .48em;border-radius:50%;background:var(--acid);opacity:.75;vertical-align:.22em}
+.b-list button{position:relative;color:var(--text);text-align:left;transition:color .2s}
+.b-list button::before{content:"";position:absolute;left:0;right:0;bottom:.06em;height:2px;background:var(--acid);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+.b-list button:hover{color:var(--acid)}
+.b-list button:hover::before{transform:scaleX(1);transform-origin:left}
+.b-list span{color:var(--muted)}
+.b-note{margin-top:clamp(18px,2.4vw,26px);color:var(--muted);font-size:.9rem}
 .minis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .mini{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:9/14;text-align:left;transition:border-color .4s}
 .mini:hover{border-color:rgba(140,249,5,.45)}
@@ -375,6 +389,7 @@ h1 em::after{content:"";position:absolute;left:.02em;right:.1em;bottom:.02em;hei
 .vid .vplay svg{width:24px;height:24px;margin-left:4px}
 .vid.playing .vplay{opacity:0;pointer-events:none}
 .m-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(36px,4vw,56px)}
+.m-cols.one{grid-template-columns:minmax(0,640px)}
 .m-col{border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.4vw,32px);background:var(--surface)}
 .m-col h3{font-family:var(--f-mono);font-size:.74rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--acid);margin-bottom:14px}
 .m-col p{color:#cfd0c8;font-size:1rem;line-height:1.6}
@@ -694,9 +709,24 @@ footer{padding:30px 0 46px;border-top:1px solid var(--line)}
 <section class="sec" id="projetos" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="split">Projetos e seus <em>bastidores</em>.</h2>
-      <p class="rv">Clique em qualquer um para ver a história completa: o pedido, o que eu fiz e o que mudou.</p>
+      <h2 class="split">Marcas que passaram pela minha <em>mão</em>.</h2>
+      <p class="rv">De rede nacional de ensino a loja de bairro. Clique numa marca para ver o pedido, o que eu fiz e o que mudou.</p>
     </div>
+    <div class="brands rv">
+      <div class="b-head"><h3 class="mono">Marcas atendidas</h3><span class="mono"><b>21</b> marcas</span></div>
+      <ul class="b-list"><li><button type="button" data-open="estacio" data-cursor="Abrir">Estácio</button></li><li><button type="button" data-open="fisk" data-cursor="Abrir">Fisk</button></li><li><button type="button" data-open="tetra" data-cursor="Abrir">Tetra Educação</button></li><li><button type="button" data-open="qdonuts" data-cursor="Abrir">Q!Donuts</button></li><li><button type="button" data-open="fas" data-cursor="Abrir">FAS Group</button></li><li><button type="button" data-open="dasports" data-cursor="Abrir">D.A Sports</button></li><li><button type="button" data-open="amarok" data-cursor="Abrir">Imobiliária Amarok</button></li><li><button type="button" data-open="marfilinea" data-cursor="Abrir">Marfilinea Office Prime</button></li><li><button type="button" data-open="ndd" data-cursor="Abrir">Estúdio NDD</button></li><li><button type="button" data-open="studio" data-cursor="Abrir">Studio de Intervenção Precoce</button></li><li><button type="button" data-open="buongiorno" data-cursor="Abrir">Ateliê Buongiorno</button></li><li><button type="button" data-open="sunset" data-cursor="Abrir">Sunset Street Geek</button></li><li><button type="button" data-open="bms" data-cursor="Abrir">BMS Colchões</button></li><li><button type="button" data-open="bms" data-cursor="Abrir">Só Colchões Americana</button></li><li><button type="button" data-open="territorio" data-cursor="Abrir">Território</button></li><li><button type="button" data-open="villagio" data-cursor="Abrir">Villagio Entre Verdes</button></li><li><button type="button" data-open="arete" data-cursor="Abrir">Areté</button></li><li><button type="button" data-open="yntour" data-cursor="Abrir">YNTour</button></li><li><button type="button" data-open="advocacia" data-cursor="Abrir">Escritórios de advocacia</button></li><li><span>R&amp;D Crédito Fácil</span></li><li><span>Apiário Palmiro</span></li></ul>
+      <p class="b-note">Os escritórios de advocacia ficam sem nome, por sigilo e pelas regras da OAB.</p>
+    </div>
+
+    <div class="p-sub"><h3 class="mono rv">Em destaque</h3></div>
+    <div class="bento">
+      <button class="case wide rv" data-case="estacio" data-cursor="Abrir"><span class="media"><img src="/assets/img/projetos/estacio-capa.webp" srcset="/assets/img/projetos/estacio-capa-560.webp 560w, /assets/img/projetos/estacio-capa-760.webp 760w, /assets/img/projetos/estacio-capa.webp 1100w" sizes="(max-width:1020px) 92vw, 672px" width="1100" height="688" loading="lazy" decoding="async" alt="Celular com o perfil do Instagram da Estácio Itupeva"></span><span class="open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="body"><span class="meta mono"><span>Estácio Itupeva</span><span>Social media · 2024</span></span><span class="ttl">As redes de um polo de faculdade, em ordem</span></span></button>
+      <button class="case narrow rv" style="--d:.08s" data-case="fisk" data-cursor="Abrir"><span class="media"><img src="/assets/img/projetos/fisk-capa.webp" srcset="/assets/img/projetos/fisk-capa-560.webp 560w, /assets/img/projetos/fisk-capa-760.webp 760w, /assets/img/projetos/fisk-capa.webp 1100w" sizes="(max-width:1020px) 92vw, 476px" width="1100" height="688" loading="lazy" decoding="async" alt="Três celulares com o depoimento bilíngue de uma ex-aluna da Fisk"></span><span class="open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="body"><span class="meta mono"><span>Fisk Itupeva</span><span>Vídeo · 2024</span></span><span class="ttl">Um depoimento em inglês que todo mundo entende</span></span></button>
+      <button class="case narrow rv" data-case="tetra" data-cursor="Abrir"><span class="media"><img src="/assets/img/projetos/tetra-capa.webp" srcset="/assets/img/projetos/tetra-capa-560.webp 560w, /assets/img/projetos/tetra-capa-760.webp 760w, /assets/img/projetos/tetra-capa.webp 1100w" sizes="(max-width:1020px) 92vw, 476px" width="1100" height="688" loading="lazy" decoding="async" alt="Três celulares com cenas do anúncio de Power BI da Tetra Educação"></span><span class="open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="body"><span class="meta mono"><span>Tetra Educação</span><span>Vídeo para anúncio · 2025</span></span><span class="ttl">Um curso de Power BI anunciado em menos de um minuto</span></span></button>
+      <button class="case wide rv" style="--d:.08s" data-case="fas" data-cursor="Abrir"><span class="media"><img src="/assets/img/projetos/fas-capa.webp" srcset="/assets/img/projetos/fas-capa-560.webp 560w, /assets/img/projetos/fas-capa-760.webp 760w, /assets/img/projetos/fas-capa.webp 1100w" sizes="(max-width:1020px) 92vw, 672px" width="1100" height="688" loading="lazy" decoding="async" alt="Três celulares com cenas dos Reels de Imposto de Renda da FAS Group"></span><span class="open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="body"><span class="meta mono"><span>FAS Group</span><span>Roteiro e apresentação · 2024</span></span><span class="ttl">O Imposto de Renda explicado em um minuto</span></span></button>
+    </div>
+
+    <div class="p-sub"><h3 class="mono rv">Projetos inteiros: marca, site e campanha</h3></div>
     <div class="bento">
       <button class="case wide rv" data-case="territorio" data-cursor="Abrir"><span class="media"><img src="/assets/img/projetos/territorio-capa.webp" srcset="/assets/img/projetos/territorio-capa-560.webp 560w, /assets/img/projetos/territorio-capa-760.webp 760w, /assets/img/projetos/territorio-capa.webp 1100w" sizes="(max-width:1020px) 92vw, 672px" width="1100" height="688" loading="lazy" decoding="async" alt="Capa da marca Território com vista aérea de Campinas"></span><span class="open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="body"><span class="meta mono"><span>Território</span><span>Marca · 2026</span></span><span class="ttl">Uma marca do zero para quem faz o mercado imobiliário crescer</span></span></button>
       <button class="case narrow rv" style="--d:.08s" data-case="advocacia" data-cursor="Abrir"><span class="media"><img src="/assets/img/projetos/advocacia-capa.webp" srcset="/assets/img/projetos/advocacia-capa-560.webp 560w, /assets/img/projetos/advocacia-capa-760.webp 760w, /assets/img/projetos/advocacia-capa.webp 1100w" sizes="(max-width:1020px) 92vw, 476px" width="1100" height="688" loading="lazy" decoding="async" alt="Arte do case de Meta Ads para escritórios de advocacia"></span><span class="open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="body"><span class="meta mono"><span>Advocacia</span><span>Meta Ads · atual</span></span><span class="ttl">Campanhas para escritórios de advocacia em todo o Brasil</span></span></button>
@@ -706,12 +736,16 @@ footer{padding:30px 0 46px;border-top:1px solid var(--line)}
       <button class="case narrow rv" style="--d:.08s" data-case="bms" data-cursor="Abrir"><span class="media"><img src="/assets/img/projetos/bms-capa.webp" srcset="/assets/img/projetos/bms-capa-560.webp 560w, /assets/img/projetos/bms-capa-760.webp 760w, /assets/img/projetos/bms-capa.webp 1100w" sizes="(max-width:1020px) 92vw, 476px" width="1100" height="688" loading="lazy" decoding="async" alt="Post da BMS Colchões com criança sentada na cama"></span><span class="open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="body"><span class="meta mono"><span>BMS · Só Colchões</span><span>2024 — 2025</span></span><span class="ttl">Duas lojas de colchão de volta às redes</span></span></button>
     </div>
 
-    <div class="minis-title"><h3 class="mono rv">Vídeos que editei, roteirizei ou apresentei</h3></div>
+    <div class="p-sub"><h3 class="mono rv">Mais marcas, outros formatos</h3></div>
     <div class="minis">
-      <button class="mini rv" data-case="fas" data-cursor="Assistir"><img src="/assets/img/projetos/fas-poster.webp" width="360" height="640" loading="lazy" decoding="async" alt="Álec Alves apresentando um Reels sobre o IRPF"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="cap"><strong>FAS Group</strong><span>Reels sobre o IRPF, com roteiro e apresentação minha</span></span></button>
-      <button class="mini rv" style="--d:.06s" data-case="fisk" data-cursor="Assistir"><img src="/assets/img/projetos/fisk-poster.webp" width="540" height="954" loading="lazy" decoding="async" alt="Ex-aluna da Fisk dando depoimento em inglês"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="cap"><strong>Fisk Itupeva</strong><span>Depoimento em inglês, com legenda nos dois idiomas</span></span></button>
-      <button class="mini rv" style="--d:.12s" data-case="tetra" data-cursor="Assistir"><img src="/assets/img/projetos/tetra-poster.webp" width="540" height="960" loading="lazy" decoding="async" alt="Apresentadora do anúncio do curso de Power BI da Tetra Educação"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="cap"><strong>Tetra Educação</strong><span>Anúncio em vídeo do curso de Power BI</span></span></button>
-      <button class="mini rv" style="--d:.18s" data-case="estacio" data-cursor="Abrir"><img src="/assets/img/projetos/estacio-1.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Perfil do Instagram da Estácio Itupeva em um celular"><span class="cap"><strong>Estácio Itupeva</strong><span>Redes sociais do polo: posts, stories e vídeos</span></span></button>
+      <button class="mini rv" data-case="qdonuts" data-cursor="Assistir"><img src="/assets/img/projetos/qdonuts-poster.webp" width="540" height="960" loading="lazy" decoding="async" alt="Álec Alves segurando caixas da Q!Donuts em um vídeo UGC"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="cap"><strong>Q!Donuts</strong><span>UGC gravado e apresentado por mim</span></span></button>
+      <button class="mini rv" style="--d:.06s" data-case="dasports" data-cursor="Assistir"><img src="/assets/img/projetos/dasports-poster.webp" width="540" height="960" loading="lazy" decoding="async" alt="Álec Alves apresentando um vídeo UGC da D.A Sports"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="cap"><strong>D.A Sports</strong><span>UGC de camisa de time</span></span></button>
+      <button class="mini rv" style="--d:.12s" data-case="amarok" data-cursor="Assistir"><img src="/assets/img/projetos/amarok-poster.webp" width="540" height="954" loading="lazy" decoding="async" alt="Corretora da Imobiliária Amarok dando uma dica sobre financiamento"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="cap"><strong>Imobiliária Amarok</strong><span>Reels e artes sobre financiamento</span></span></button>
+      <button class="mini rv" style="--d:.18s" data-case="ndd" data-cursor="Assistir"><img src="/assets/img/projetos/ndd-poster.webp" width="540" height="960" loading="lazy" decoding="async" alt="Logo do Estúdio NDD no vídeo de apresentação"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="cap"><strong>Estúdio NDD</strong><span>Vídeo de apresentação do estúdio</span></span></button>
+      <button class="mini rv" data-case="buongiorno" data-cursor="Assistir"><img src="/assets/img/projetos/buongiorno-poster.webp" width="540" height="960" loading="lazy" decoding="async" alt="Abertura da série Receitas Buongiorno"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="cap"><strong>Ateliê Buongiorno</strong><span>Série de receitas e redes sociais</span></span></button>
+      <button class="mini rv" style="--d:.06s" data-case="studio" data-cursor="Assistir"><img src="/assets/img/projetos/studio-poster.webp" width="540" height="960" loading="lazy" decoding="async" alt="Terapeuta com uma criança no Studio de Intervenção Precoce"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="cap"><strong>Studio de Intervenção Precoce</strong><span>Vídeos, narração e post</span></span></button>
+      <button class="mini rv" style="--d:.12s" data-case="sunset" data-cursor="Assistir"><img src="/assets/img/projetos/sunset-poster.webp" width="540" height="962" loading="lazy" decoding="async" alt="Fachada da loja Sunset Street Geek"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="cap"><strong>Sunset Street Geek</strong><span>Vídeo gravado na loja e arte</span></span></button>
+      <button class="mini rv" style="--d:.18s" data-case="marfilinea" data-cursor="Abrir"><img src="/assets/img/projetos/marfilinea-poster.webp" width="540" height="675" loading="lazy" decoding="async" alt="Arte da Marfilinea Office Prime com uma cadeira de escritório"><span class="cap"><strong>Marfilinea Office Prime</strong><span>Artes de produto para o feed</span></span></button>
     </div>
   </div>
 </section>
@@ -859,8 +893,8 @@ bms:{t:"BMS · Só Colchões",h:"Duas lojas de colchão de volta às redes.",led
  pedido:"As duas lojas estavam com as redes paradas havia meses e dependiam de quem passava na porta. Precisavam voltar a aparecer, com uma identidade que desse para reconhecer de longe.",
  fiz:["Nova identidade visual para as redes","Retomada dos perfis com calendário de posts","Campanhas no Meta Ads e no Google Ads","Fotos e vídeos de produto","Apoio no design da landing page"],
  mudou:"Perfis ativos de novo, com cara própria, e anúncios rodando nos dois canais para levar gente até a loja e até o WhatsApp."},
-fas:{t:"FAS Group",h:"O Imposto de Renda explicado em um minuto.",lede:"Reels para a FAS Group, contabilidade consultiva. A ideia, o roteiro, a apresentação e a edição foram meus.",facts:["Roteiro","Apresentação","Edição","2024"],
- media:[["video","fas",360,640,"Reels: Álec Alves explica as mudanças no IRPF 2024"]],
+fas:{t:"FAS Group",h:"O Imposto de Renda explicado em um minuto.",lede:"Reels e artes para a FAS Group, contabilidade consultiva. No Reels do Imposto de Renda, a ideia, o roteiro, a apresentação e a edição foram meus.",facts:["Roteiro","Apresentação","Edição","Design","2024"],
+ gt:"Reels e artes",media:[["video","fas",360,640,"Reels: Álec Alves explica as mudanças no IRPF 2024"],["video","fas-2",540,960,"Reels sobre a história da Kibon, também apresentado por mim"],["img","fas-1.webp",900,900,"Convite para o café da manhã colaborativo da equipe da FAS Group"]],
  pedido:"Época de declaração do Imposto de Renda, com a FAS anunciando o serviço de IRPF. O tema é técnico e cansativo, e a pessoa precisa entender rápido o que mudou.",
  fiz:["Ideia e roteiro","Gravação e apresentação em frente à câmera","Edição com legendas, para quem assiste sem som","Chamada final para quem precisava de ajuda com a declaração"],
  mudou:"Um conteúdo que explica e vende ao mesmo tempo, publicado no pico da procura pelo serviço e aprovado pelo dono da empresa antes de ir ao ar."},
@@ -880,6 +914,32 @@ estacio:{t:"Estácio Itupeva",h:"As redes de um polo de faculdade, em ordem.",le
  fiz:["Planejamento e calendário de conteúdo","Artes de feed e stories","Roteiro, gravação e edição de vídeos","Padronização visual do perfil"],
  mudou:"Um perfil coerente com a marca Estácio e com a cara de Itupeva, publicado com constância."}
 };
+Object.assign(CASES,{
+qdonuts:{t:"Q!Donuts",h:"Donut na mão e câmera ligada.",lede:"Vídeos para a Q!Donuts de Hortolândia: um UGC que eu gravei e apresentei, e uma trend com a obra da loja.",facts:["UGC","Apresentação","Edição","Trend"],
+ gt:"Vídeos",media:[["video","qdonuts",540,960,"UGC: Álec Alves experimenta os donuts da Q!Donuts"],["video","qdonuts-2",540,960,"Trend “Primeiro você começa…” com a obra da loja de Hortolândia"]],
+ fiz:["Gravação e apresentação do UGC","Edição com legendas na tela","Trend com as imagens da obra da loja","Formato vertical para Reels e TikTok"]},
+dasports:{t:"D.A Sports",h:"Camisa de time vendida por quem veste.",lede:"Vídeo UGC para a D.A Sports, loja de camisas de futebol. Gravei, apresentei e editei.",facts:["UGC","Apresentação","Edição"],
+ media:[["video","dasports",540,960,"UGC da D.A Sports com Álec Alves mostrando a camisa"]],
+ fiz:["Apresentação em frente à câmera","Gravação dos detalhes da camisa","Edição com legendas e cortes rápidos"]},
+amarok:{t:"Imobiliária Amarok",h:"Financiamento imobiliário sem complicar.",lede:"Reels e artes para a Imobiliária Amarok, especialista em financiamento imobiliário.",facts:["Edição","Design","Social media"],
+ gt:"Reels e artes",media:[["video","amarok",540,954,"Reels com dicas de financiamento imobiliário"],["img","amarok-1.webp",808,807,"Arte sobre as vantagens do financiamento imobiliário com a Amarok"],["img","amarok-2.webp",806,805,"Post da Amarok sobre financiar com segurança"]],
+ fiz:["Edição do Reels com legendas e destaques","Artes de feed sobre financiamento","Linha visual nas cores da marca"]},
+ndd:{t:"Estúdio NDD",h:"Um estúdio criativo apresentado em menos de um minuto.",lede:"Vídeo de apresentação de marca para o NDD, estúdio criativo, montado com os próprios trabalhos do estúdio.",facts:["Edição","Motion","Apresentação de marca"],
+ media:[["video","ndd",540,960,"Vídeo de apresentação do Estúdio NDD"]],
+ fiz:["Montagem com os trabalhos do estúdio","Textos animados na tela","Formato vertical para Reels e stories"]},
+buongiorno:{t:"Ateliê Buongiorno",h:"Receitas que dão vontade de ir para a cozinha.",lede:"Série de vídeos de receita para o Ateliê Buongiorno, de Monte Mor, onde também cuidei do planejamento das redes.",facts:["Social media","Edição","2024 — 2025"],
+ gt:"Receitas Buongiorno",media:[["video","buongiorno",540,960,"Receitas Buongiorno, especial Nordeste: lelê"],["video","buongiorno-2",540,960,"Receitas Buongiorno: broa de milho"]],
+ fiz:["Edição da série Receitas Buongiorno","Planejamento de conteúdo e acompanhamento das métricas","Campanhas orgânicas e pagas para trazer clientes de volta"]},
+studio:{t:"Studio de Intervenção Precoce",h:"Um tema delicado, contado com cuidado.",lede:"Vídeos e post para uma clínica de intervenção precoce no desenvolvimento infantil. Num dos vídeos, a narração é minha.",facts:["Narração","Edição","Design"],
+ gt:"Vídeos e post",media:[["video","studio",540,960,"Vídeo institucional do Studio de Intervenção Precoce, com narração de Álec Alves"],["video","studio-2",540,960,"Vídeo do Dia Mundial do Brincar"],["img","studio-1.webp",811,804,"Post sobre como a musicoterapia ajuda no desenvolvimento infantil"]],
+ fiz:["Narração do vídeo institucional","Edição do vídeo do Dia Mundial do Brincar","Post sobre musicoterapia"]},
+sunset:{t:"Sunset Street Geek",h:"Uma loja geek mostrada por dentro.",lede:"Vídeo e arte para a Sunset Street Geek, loja de cultura pop com loja física e venda online.",facts:["Gravação","Edição","Design"],
+ gt:"Vídeo e arte",media:[["video","sunset",540,962,"Vídeo gravado dentro da loja Sunset Street Geek"],["img","sunset-1.webp",802,1125,"Arte da Sunset Street Geek com camisetas de anime"]],
+ fiz:["Gravação dentro da loja","Edição com legendas","Arte para o feed"]},
+marfilinea:{t:"Marfilinea Office Prime",h:"Cadeira de escritório também desperta desejo.",lede:"Artes para o feed da Marfilinea Office Prime, loja de móveis corporativos.",facts:["Design","Social media"],
+ gt:"Artes para o feed",media:[["img","marfilinea-1.webp",807,804,"Arte da Marfilinea sobre ergonomia com uma cadeira de escritório"],["img","marfilinea-2.webp",808,808,"Arte da Marfilinea com cadeiras coloridas: individualidade"],["img","marfilinea-3.webp",802,805,"Arte da Marfilinea com duas cadeiras: se destaque, com estilo"]],
+ fiz:["Artes de feed com foco no produto","Textos curtos para cada peça","Linha visual nas cores da loja"]}
+});
 /* sites mostrados no visualizador: H = altura da página capturada (px), s = [seção, topo em px] */
 var SITES={
 arete:{name:"Areté · Assessoria Empresarial e Tributária",
@@ -1190,8 +1250,8 @@ villagio:{name:"Villagio Entre Verdes · Viva a serenidade",
     var solo=!c.feature&&c.media.length===1&&c.media[0][3]>c.media[0][2],m0=c.media[0];
     var feat='',gal='';
     if(c.feature){var t=c.feature[0];feat='<div class="m-block">'+(t==='site'?siteHTML(c.feature[1]):t==='adv'?advHTML():ybHTML())+'</div>'}
-    if(!solo&&c.media.length)gal='<div class="m-block">'+(c.gt?'<div class="m-sub"><strong>'+esc(c.gt)+'</strong><span class="mono">'+p2(c.media.length)+' imagens</span></div>':'')+viewerHTML(c)+'</div>';
-    var cols='<div class="m-cols"><div class="m-col"><h3>O pedido</h3><p>'+esc(c.pedido)+'</p></div><div class="m-col"><h3>O que eu fiz</h3><ul>'+c.fiz.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div class="m-col"><h3>O que mudou</h3><p>'+esc(c.mudou)+'</p></div></div>';
+    if(!solo&&c.media.length)gal='<div class="m-block">'+(c.gt?'<div class="m-sub"><strong>'+esc(c.gt)+'</strong><span class="mono">'+p2(c.media.length)+(c.media.every(function(m){return m[0]==='img'})?' imagens':c.media.every(function(m){return m[0]==='video'})?' vídeos':' peças')+'</span></div>':'')+viewerHTML(c)+'</div>';
+    var cols='<div class="m-cols'+(c.pedido?'':' one')+'">'+(c.pedido?'<div class="m-col"><h3>O pedido</h3><p>'+esc(c.pedido)+'</p></div>':'')+'<div class="m-col"><h3>O que eu fiz</h3><ul>'+c.fiz.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+(c.mudou?'<div class="m-col"><h3>O que mudou</h3><p>'+esc(c.mudou)+'</p></div>':'')+'</div>';
     var msg=encodeURIComponent('Olá, Álec! Vi o projeto '+c.t+' no seu site e quero algo parecido.');
     mIn.innerHTML=
       '<div class="m-head"><span class="mono">'+esc(c.t)+'</span><h2 id="m-title">'+esc(c.h)+'</h2><p class="lede">'+esc(c.lede)+'</p><div class="m-facts">'+c.facts.map(function(f){return '<span class="tag">'+esc(f)+'</span>'}).join('')+'</div></div>'+
@@ -1253,6 +1313,11 @@ villagio:{name:"Villagio Entre Verdes · Viva a serenidade",
     var w=function(){warm(b.dataset.case)};
     b.addEventListener('pointerenter',w);b.addEventListener('touchstart',w,{passive:true});b.addEventListener('focus',w);
     b.addEventListener('click',function(){open(b.dataset.case,b)});
+  });
+  [].forEach.call(d.querySelectorAll('[data-open]'),function(b){
+    var w=function(){warm(b.dataset.open)};
+    b.addEventListener('pointerenter',w);b.addEventListener('touchstart',w,{passive:true});b.addEventListener('focus',w);
+    b.addEventListener('click',function(){open(b.dataset.open,b)});
   });
   d.getElementById('m-close').addEventListener('click',close);
   d.getElementById('m-prev').addEventListener('click',function(){var i=order.indexOf(cur);go(order[(i-1+order.length)%order.length])});
